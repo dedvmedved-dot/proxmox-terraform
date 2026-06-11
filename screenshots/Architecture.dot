@@ -1,0 +1,31 @@
+digraph Architecture {
+    label="Архитектура: Terraform → Proxmox → ВМ";
+    labelloc=t; fontsize=20; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.8; ranksep=0.7;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    subgraph cluster_dev {
+        label="Рабочая станция (Ubuntu)";
+        style=filled; fillcolor="#E8F0FE"; fontsize=13;
+        tf [label="Terraform\nmain.tf\nterraform plan\nterraform apply", fillcolor="#BBDEFB", style=filled];
+    }
+    subgraph cluster_proxmox_host {
+        label="Proxmox VE 9.2 (192.168.0.200)";
+        style=filled; fillcolor="#FCE8E6"; fontsize=13;
+        api [label="Proxmox API\n:8006", fillcolor="#FFCDD2", style=filled];
+        subgraph cluster_storage {
+            label="Хранилища";
+            style=filled; fillcolor="#FFF3E0";
+            local [label="local\nISO, шаблоны", fillcolor="#FFE0B2", style=filled];
+            lvm [label="local-lvm\nДиски ВМ", fillcolor="#FFE0B2", style=filled];
+        }
+        subgraph cluster_vm {
+            label="ВМ 100";
+            style=filled; fillcolor="#E6F4EA";
+            vm [label="terraform-vm\n2 CPU, 2 GB RAM\n20 GB диск\nvmbr0 (сеть)", fillcolor="#A5D6A7", style=filled];
+        }
+    }
+    tf -> api [label="HTTPS\nTerraform\nProvider API", color="#EA4335", penwidth=2];
+    api -> local;
+    api -> lvm;
+    api -> vm [label="Создаёт ВМ\nQEMU/KVM", color="#34A853", penwidth=2];
+}

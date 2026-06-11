@@ -1,0 +1,2 @@
+sk@skhome01:~/proxmox-terraform$ terraform init
+Terraform has been successfully initialized!

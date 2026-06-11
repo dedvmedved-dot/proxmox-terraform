@@ -1,0 +1,29 @@
+digraph TechStack {
+    label="Технологический стек Terraform + Proxmox";
+    labelloc=t; fontsize=20; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.8; ranksep=0.6;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=11];
+    subgraph cluster_tf {
+        label="Terraform (IaC)";
+        style=filled; fillcolor="#E6F4EA"; fontsize=13;
+        provider [label="Provider: bpg/proxmox\nВерсия: 0.75.0\nУстановлен вручную\nиз GitHub Releases", fillcolor="#A5D6A7", style=filled];
+        hcl [label="HCL-конфигурация\nmain.tf\noutputs.tf", fillcolor="#A5D6A7", style=filled];
+        state [label="State-файл\nterraform.tfstate\nОтслеживание ресурсов", fillcolor="#A5D6A7", style=filled];
+    }
+    subgraph cluster_proxmox {
+        label="Proxmox VE 9.2";
+        style=filled; fillcolor="#FCE8E6"; fontsize=13;
+        api [label="Proxmox REST API\nhttps://192.168.0.200:8006\nJSON API\nАутентификация: root@pam", fillcolor="#FFCDD2", style=filled];
+        storage [label="Хранилища\nlocal (ISO, snippets)\nlocal-lvm (диски)", fillcolor="#FFCDD2", style=filled];
+        qemu [label="QEMU/KVM\nГипервизор\nВиртуальные машины", fillcolor="#FFCDD2", style=filled];
+    }
+    subgraph cluster_vm {
+        label="Виртуальная машина";
+        style=filled; fillcolor="#E8F0FE"; fontsize=13;
+        vm [label="terraform-vm\nID: 100\nCPU: 2 cores\nRAM: 2 GB\nDisk: 20 GB (local-lvm)\nNetwork: vmbr0\nISO: Ubuntu 22.04", fillcolor="#BBDEFB", style=filled];
+    }
+    provider -> api [label="HTTPS\n:8006", color="#EA4335", penwidth=2];
+    api -> storage [color="#EA4335"];
+    api -> qemu [color="#EA4335"];
+    qemu -> vm [label="создаёт", color="#4285F4", penwidth=2];
+}

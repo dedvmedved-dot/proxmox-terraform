@@ -1,0 +1,19 @@
+digraph Challenges {
+    label="Пройденные трудности";
+    labelloc=t; fontsize=18; fontname="Arial";
+    rankdir=TB; splines=ortho; nodesep=0.7; ranksep=0.5;
+    node [shape=box, style=rounded, fontname="Arial", fontsize=10];
+    start [label="Начало", shape=oval, fillcolor="#E8F0FE", style=filled];
+    p1 [label="Провайдер 404\nregistry.terraform.io\nнедоступен", fillcolor="#FFCDD2", style=filled];
+    s1 [label="Скачали провайдера\nbpg/proxmox вручную\nчерез браузер с VPN\nв ~/.terraform.d/plugins", fillcolor="#C8E6C9", style=filled];
+    p2 [label="hostname lookup 'pve'\nfailed\nИмя ноды не 'pve'", fillcolor="#FFCDD2", style=filled];
+    s2 [label="Заменили node_name\nна 'px'\n(реальное имя в Proxmox)", fillcolor="#C8E6C9", style=filled];
+    p3 [label="snippets не поддерживаются\nна local datastore", fillcolor="#FFCDD2", style=filled];
+    s3 [label="Убрали cloud-init\nИспользовали ISO\nвместо cloud image", fillcolor="#C8E6C9", style=filled];
+    p4 [label="outputs: Invalid index\nipv4_addresses empty", fillcolor="#FFCDD2", style=filled];
+    s4 [label="try() с fallback\n'ожидание DHCP...'", fillcolor="#C8E6C9", style=filled];
+    p5 [label="null provider\nне скачивается", fillcolor="#FFCDD2", style=filled];
+    s5 [label="Убрали null_resource\nсоздали snippets\nвручную через SSH", fillcolor="#C8E6C9", style=filled];
+    success [label="ВМ создана!", shape=oval, fillcolor="#A5D6A7", style=filled, penwidth=2];
+    start -> p1 -> s1 -> p2 -> s2 -> p3 -> s3 -> p4 -> s4 -> p5 -> s5 -> success;
+}

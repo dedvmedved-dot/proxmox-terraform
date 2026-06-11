@@ -1,0 +1,1 @@
+sk@skhome01:~/proxmox-terraform$ cat main.tf | head -30
